@@ -35,6 +35,7 @@ import Lottie from "lottie-react";
 import loadingAnimation from "@/public/loading.json";
 import Image from "next/image";
 import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 type Todo = {
   id: number;
   title: string;
@@ -57,7 +58,12 @@ export default function TodoManager() {
   const [editingId, setEditingId] = useState(-1);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
-
+  const router = useRouter();
+  useEffect(() => {
+    if (!user?.id) {
+      router.push("/sign-in");
+    }
+  }, [user]);
   useEffect(() => {
     fetchTodos();
   }, []);
@@ -177,7 +183,7 @@ export default function TodoManager() {
           <div className="px-10">
             <DialogTrigger asChild>
               <Button
-                className="dark:bg-white dark:text-black"
+                className="dark:bg-white dark:text-black w-full"
                 variant="outline"
               >
                 Add Todo +
@@ -266,15 +272,15 @@ export default function TodoManager() {
           </DialogContent>
         </Dialog>
 
-        <div className="flex flex-col md:flex-row md:items-center gap-2">
+        <div className="flex flex-col  md:w-[500px] md:flex-row md:items-center gap-2">
           <Input
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search todos..."
-            className="md:w-60 dark:bg-white dark:placeholder:text-black"
+            className=" w-full md:w-[400px] dark:bg-white dark:placeholder:text-black"
           />
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[180px]  dark:bg-white dark:text-black dark:hover:bg-white">
+            <SelectTrigger className="w-full  dark:bg-white dark:text-black dark:hover:bg-white">
               <SelectValue placeholder="Select status" />
             </SelectTrigger>
             <SelectContent>

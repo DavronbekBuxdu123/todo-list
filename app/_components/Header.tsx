@@ -14,15 +14,15 @@ function Header() {
   return (
     <div className="container border flex items-center justify-between px-8 py-4 shadow-md mx-auto">
       <div>
-        <Link className="cursor-pointer hidden md:block" href="/">
+        <Link className="cursor-pointer " href="/">
           <Image src="/next.svg" alt="Logo" width={70} height={70} />
         </Link>
       </div>
-      <div className="z-20">
+      <div className="z-20 hidden md:block">
         <NavigationMenuDemo />
       </div>
 
-      <header className="  hidden md:block">
+      <header className=" ">
         <div className="flex justify-end items-center p-4 gap-4 h-16 ">
           <ModeToggle />
           <SignedOut>
