@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String   @id           
+  email    String?  @unique
+  name     String?
+  todos    Todo[]
+}
+
+model Todo {
+  id        Int        @id @default(autoincrement())
+  title     String
+  description String?
+  status    TodoStatus @default(PENDING)
+  authorId  String
+  date      DateTime?
+  time      String     @default("00:00")
+  author    User       @relation(fields: [authorId], references: [id])
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+enum TodoStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
